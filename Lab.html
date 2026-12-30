@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The square test · An abc laboratory</title>
+<style>
+*{box-sizing:border-box}body{--nav:#101a33;--teal:#05675e;--red:#ad3627;margin:0;background:#faf9f3;color:var(--nav);font:17px/1.48 system-ui,sans-serif}header,figure{background:var(--nav);color:white}header div,main{margin:auto;max-width:900px;padding:32px 5%}small{font-weight:700;letter-spacing:.14em;color:var(--teal)}header small{color:#77e3c6}h1,h2{font:normal clamp(37px,6vw,66px)/1.08 Georgia,serif;margin:12px 0}h2{font-size:clamp(28px,4vw,39px)}p{max-width:66ch}header p{margin:12px 0 0}input,button{font:inherit;padding:8px;border:1px solid #8792a0;border-radius:6px;background:#fff;color:var(--nav)}button{cursor:pointer;color:var(--teal);border-color:var(--teal);margin:3px 4px 3px 0;font-size:15px;font-weight:600}button:hover,button:focus-visible{background:var(--teal);color:white}label{display:inline-flex;flex-direction:column;font-size:14px;font-weight:650;padding:8px 5px 8px 0}input{width:6em;font-size:17px}.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.flex{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:26px}figure{margin:0;padding:15px 10px;border-radius:8px;text-align:center}svg{width:100%;display:block}figcaption{font-size:14px;color:#deebf6}section{margin:28px 0;border-top:1px solid #b9c9ce;padding-top:28px}.eq{font:clamp(20px,3vw,27px) Georgia,serif;color:var(--teal);overflow-wrap:anywhere}#error,.miss{color:var(--red)}.pass{color:var(--teal)}.meter{display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:center;border-top:1px solid #b9c9ce;padding:12px 0;gap:9px;font-variant-numeric:tabular-nums}.meter b:last-child{text-align:right}.detail{font:15px/1.7 ui-monospace,monospace;overflow-wrap:anywhere}summary{font-weight:650;cursor:pointer}footer{font-size:14px;color:#435268;padding-bottom:30px}#error:empty{display:none}button:disabled{opacity:.6;cursor:default}output{font-weight:600}h3{margin:8px 0}#answer{border-left:4px solid var(--teal);padding-left:12px}.label{font-size:14px}.note{color:#465366} [hidden]{display:none!important}@media(max-width:640px){.flex{grid-template-columns:1fr;gap:12px}.meter{font-size:14px}.flow{gap:5px}figure{max-width:360px;margin:auto}main{padding:22px 5%}}
+</style>
+<header><div><small>ABC &nbsp; / &nbsp; INTEGER LAB</small><h1>The square test</h1><p>Try to keep an exceptional sum exceptional while folding it into two odd squares. The catch is the exponent.</p></div></header>
+<main><small>01 &nbsp; CHOOSE A SUM</small>
+<h2>Can it clear the same bar twice?</h2>
+<p>Start with the near miss. Then try a sum that begins outside the odd-square family, or make a new side with a repeated prime.</p>
+<div><button id="preset0">Near miss</button><button id="preset1">Outside the family</button><button id="preset2">Repeated prime</button><button id="preset3">Both inputs odd</button></div>
+<div class="flow"><label>First input<input id="a" type="number" min="1" max="9999" value="1"></label>+<label>Second input<input id="b" type="number" min="1" max="9999" value="80"></label>= <output id="total"></output></div>
+<div class="flow">Margin ε = <label>Numerator<input id="p" type="number" min="1" max="30" value="1"></label>/<label>Denominator<input id="q" type="number" min="1" max="100" value="5"></label><button id="swap">Swap inputs</button></div>
+<p id="error" role="alert"></p><div id="result">
+<p id="order" class="note"></p>
+<div class="flex"><figure><svg viewBox="0 0 300 300" id="plot" role="img" aria-label="Four rectangles of area bc around a central square of side a"></svg><figcaption id="caption"></figcaption></figure>
+<div><h3>Four rectangles and one hole</h3><p class="eq" id="first"></p><p class="eq" id="expanded"></p><p class="eq" id="second"></p><p id="inverse"></p><p class="label">The picture is to scale. A thin rectangle or a tiny central square can be smaller than one pixel.</p></div></div>
+<section><small>02 &nbsp; PRICE THE NEW SIDE</small><h2>Which primes are new?</h2>
+<p>The radical multiplies each distinct prime once. Two already divides bc. A prime dividing x = b + c cannot divide b or c. If it also divided a, it would divide x − a = 2b, impossible since x is odd.</p>
+<div id="primes" class="detail"></div><p class="eq" id="cost"></p><p id="saving"></p></section>
+<section><small>03 &nbsp; RUN THE EXACT TEST</small><h2>Keep the margin, then adjust it</h2><p>For a total H and radical S at margin p/q, a hit means H<sup>q</sup> &gt; S<sup>q+p</sup>. Equality is a miss. The verdicts use integer arithmetic.</p>
+<div id="tests" aria-live="polite"></div><p id="answer"></p>
+<details><summary>See the full integer comparisons</summary><div id="exact" class="detail"></div></details></section>
+<section><small>04 &nbsp; GO BEYOND THE EXAMPLE</small><h2>Why the adjustment works</h2>
+<p>Write R for the original radical and set δ = ε / (2 + ε). Then (1 + ε)(1 − δ) = 1 + δ. If the original is a hit, then R<sup>1+ε</sup> &lt; c &lt; x. Raise to 1 − δ and multiply by x<sup>1+δ</sup>.</p>
+<p class="eq">(R′)<sup>1+δ</sup> ≤ (Rx)<sup>1+δ</sup> &lt; x²</p>
+<p>Suppose that for every positive margin there are only finitely many hits with first term and total both odd squares. At the adjusted margin their totals have a common upper bound. Every original hit has smaller total than its image, hence the ordinary hits also fit in a finite box. The converse follows by taking a subset.</p>
+<p><b>The adjustment is sufficient.</b> A particular image may clear a higher threshold. The experiment cannot prove that a bound exists.</p></section></div>
+<footer>Yuqi Meng · JSP-000010 · Exposition v1.0.0. AI-assisted mathematics, text and software. See Essay.pdf for sources and ABCSquares.lean for the formal reduction. No external network requests.</footer></main>
+<script>
+'use strict';
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+function factors(n){let f=[];for(let k=2;k*k<=n;k++){if(n%k===0){f.push(k);while(n%k===0)n/=k}}if(n>1)f.push(n);return f}
+function product(s){return s.reduce((n,k)=>n*BigInt(k),1n)}
+function test(h,r,p,q){
+ const g=gcd(p,q);p/=g;q/=g;
+ const l=BigInt(h)**BigInt(q),z=r**BigInt(q+p);
+ return {p,q,l,z,hit:l>z}
+}
+function study(i,j,p,q){
+ if(![i,j,p,q].every(n=>Number.isInteger(n)&&n>0)||i>9999||j>9999||p>30||q>100)
+ throw Error('Use positive integers. Inputs go up to 9,999, numerator to 30 and denominator to 100.');
+ if(gcd(i,j)!==1)throw Error('The two inputs have a common factor. Try coprime inputs.');
+ const [a,b]=i%2?[i,j]:[j,i],c=a+b,x=b+c,A=a*a,B=4*b*c,C=x*x;
+ const old=[...new Set([...factors(a),...factors(b),...factors(c)])].sort((l,r)=>l-r);
+ const fresh=factors(x),R=product(old),S=R*product(fresh);
+ return {a,b,c,x,A,B,C,R,S,old,fresh,tests:[test(c,R,p,q),test(C,S,p,q),test(C,S,p,2*q+p)]}
+}
+const e=id=>document.getElementById(id),say=(id,v)=>e(id).textContent=v;
+function render(){
+ const [i,j,p,q]=['a','b','p','q'].map(k=>Number(e(k).value));let r;
+ try{r=study(i,j,p,q)}catch(ex){say('error',ex.message);say('total','?');e('result').hidden=true;return}
+ say('error','');e('result').hidden=false;
+ const {a,b,c,x,A,B,C,R,S,old,fresh,tests}=r;say('total',c);
+ say('order',i===a?'Using the first input as a. It is odd.':'The first input was even. We swapped the inputs so a is odd.');
+ const t=260*b/x,u=260-t;
+ e('plot').innerHTML=[[0,0,u,t,'#77e3c6'],[u,0,t,u,'#41b5ae'],[t,u,u,t,'#75bbdb'],[0,t,t,u,'#9aabef'],[t,t,u-t,u-t,'#ffd271']].map(([l,y,w,h,col])=>'<rect x="'+(20+l)+'" y="'+(20+y)+'" width="'+w+'" height="'+h+'" stroke="#101a33" stroke-width=".6" fill="'+col+'"/>').join('');
+ say('caption','Outer side '+x+'  •  Gold center side '+a);
+ say('first',a+' + '+b+' = '+c);
+ say('expanded',a+'² + 4 × '+b+' × '+c+' = '+x+'²');
+ say('second',A+' + '+B+' = '+C);
+ say('inverse','Undo it with the two odd side lengths. Half their difference is '+b+' and half their sum is '+c+'.');
+ e('primes').innerHTML='R = '+old.join(' × ')+' = '+R+'<br>x = '+x+' &nbsp; → &nbsp; rad(x) = '+fresh.join(' × ')+' = '+product(fresh);
+ say('cost','R′ = '+R+' × '+product(fresh)+' = '+S);
+ say('saving',BigInt(x)===product(fresh)?'The new side is squarefree. We pay the full factor x.':'The radical is smaller than the worst case by a factor of '+BigInt(x)/product(fresh)+'.');
+ const tags=['Original','Same margin','Adjusted margin'];
+ e('tests').innerHTML=tests.map((t,k)=>'<div class="meter"><b>'+tags[k]+'</b><span>+'+t.p+'/'+t.q+'</span><b class="'+(t.hit?'pass':'miss')+'">'+(t.hit?'HIT':'MISS')+'</b></div>').join('');
+ e('exact').innerHTML=tests.map((t,k)=>'<p>'+tags[k]+'<br>'+(k?C:c)+'^'+t.q+' = '+t.l+'<br>'+(k?S:R)+'^'+(t.p+t.q)+' = '+t.z+'</p>').join('');
+ say('answer',!tests[0].hit?'The original misses. The forward implication makes no prediction here.':tests[1].hit?'Here the old margin works too. Try the near miss to see why that is not guaranteed.':'The original clears the bar. Keeping the old margin loses it. The adjusted margin restores it.');
+}
+function set(a,b,p,q){[a,b,p,q].forEach((v,i)=>e(['a','b','p','q'][i]).value=v);render()}
+[[1,80,1,5],[63,1,1,10],[169,343,1,6],[5,27,1,100]].forEach((a,j)=>e('preset'+j).onclick=()=>set(...a));
+e('swap').onclick=()=>set(e('b').value,e('a').value,e('p').value,e('q').value);
+document.addEventListener('input',render);render()
+</script></html>

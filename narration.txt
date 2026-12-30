@@ -1,0 +1,24 @@
+What if you could throw away almost every sum, and still test the entire A B C conjecture?
+Keep only equations where the first number and the total are both odd squares.
+Start with one plus eighty equals eighty-one. Which primes are hiding in those numbers?
+Eighty gives us two and five. Eighty-one adds three. Count each prime just once.
+Their product is thirty. We call this number the radical. Now set a margin of one fifth.
+Raise eighty-one to the fifth power, and thirty to the sixth. The total wins.
+The conjecture allows exceptions like this one. It says that for each fixed positive margin, only finitely many survive.
+Can we turn every exception into one made of squares? Watch the four rectangles.
+Take any coprime sum. At least one input is odd. Call it A, and put it first.
+Call the second input B, and the total C. Each rectangle has sides B and C.
+Arrange four copies around a hole. The hole has side C minus B. That's A.
+The whole square has side B plus C. Call that length X. Both squares have odd sides.
+We squared the height of the diagram. What did it cost us in primes?
+The rectangles introduce a factor of four. But two was already there, because B and C have opposite parity.
+The only new primes come from X. None of them divides the old product.
+So the new radical is the old one times the radical of X. At worst, we pay a factor of X.
+Back to one plus eighty. The new side is a hundred and sixty-one. Seven times twenty-three.
+The new radical is four thousand eight hundred and thirty. Does the old margin still work?
+It misses, by a whisker. The square falls just below the old threshold.
+Here's the fix. Divide the original margin by two plus that margin. One fifth becomes one eleventh.
+Even at the worst price, our square now clears the lower threshold. The algebra works for every positive margin.
+If only finitely many square exceptions survive, their totals have a ceiling. That ceiling also bounds the original totals.
+So the two questions stand or fall together. Proving that ceiling exists is still the hard part.
+Try it yourself. Change the sum, trace the new primes, and see which margin survives.
